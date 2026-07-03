@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Private Space ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap');
+
+        :root {
+            --bg-dark: #000000;
+            --velvet-maroon: #1f0005;
+            --crimson-glow: #e60026;
+            --text-gold: #f4d068;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f5f5f7;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; 
+        }
+
+        /* Ambient Fluid Background */
+        .ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* PAGE 1: Lock Screen Overlay */
+        #lockScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #050001;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .lock-box {
+            text-align: center;
+            max-width: 400px;
+            padding: 30px;
+        }
+
+        .lock-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .pass-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(230, 0, 38, 0.3);
+            padding: 12px 20px;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 4px;
+            outline: none;
+            width: 80%;
+            transition: all 0.3s;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .pass-input:focus {
+            border-color: var(--crimson-glow);
+            box-shadow: 0 0 15px rgba(230, 0, 38, 0.4);
+        }
+
+        .error-msg {
+            color: var(--crimson-glow);
+            font-size: 14px;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* PAGE 2: Main Scroll Experience */
+        .scroll-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .intro-box {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .intro-box h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(230, 0, 38, 0.4);
+        }
+
+        .scroll-down-indicator {
+            margin-top: 50px;
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: var(--crimson-glow);
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .timeline-row {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 750px;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .timeline-row.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card {
+            padding: 30px;
+            border-radius: 30px;
+            width: 85%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .m-card {
+            background: linear-gradient(135deg, rgba(31, 0, 5, 0.6), rgba(0, 0, 0, 0.8));
+            border-left: 3px solid var(--crimson-glow);
+            align-self: flex-start;
+        }
+
+        .m-card::before {
+            content: 'Munazzah Alvi';
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--crimson-glow);
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .w-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(15, 15, 15, 0.6));
+            border-right: 3px solid #fff;
+            align-self: flex-end;
+            text-align: justify;
+        }
+
+        .w-card::before {
+            content: 'Wahaj';
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #aaa;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-align: right;
+        }
+
+        .card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e1e1e6;
+        }
+
+        .climax-box {
+            background: radial-gradient(circle, rgba(31, 0, 5, 0.8) 0%, rgba(0,0,0,0.95) 100%);
+            padding: 50px 40px;
+            border-radius: 40px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(230, 0, 38, 0.2);
+            box-shadow: 0 0 60px rgba(230, 0, 38, 0.15);
+        }
+
+        .climax-box h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--crimson-glow);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 24px;
+            line-height: 2.5;
+            direction: rtl;
+            color: var(--text-gold);
+            margin-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+            text-shadow: 0 0 15px rgba(244, 208, 104, 0.2);
+        }
+
+        .timeline-next-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--text-gold);
+            padding: 14px 35px;
+            font-size: 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .timeline-next-btn:hover {
+            background: var(--text-gold);
+            color: #000;
+            box-shadow: 0 0 25px rgba(244, 208, 104, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* PAGE 3: Nikkah Proposal Screen Setup */
+        #proposalPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: #000;
+            animation: fadeInPage 1s ease forwards;
+        }
+
+        .proposal-card {
+            background: linear-gradient(135deg, rgba(31, 0, 5, 0.85), rgba(7, 0, 2, 0.95));
+            border: 1px solid #f4d06840;
+            padding: 50px 40px;
+            border-radius: 35px;
+            text-align: center;
+            max-width: 600px;
+            width: 95%;
+            box-shadow: 0 0 60px rgba(244, 208, 104, 0.15);
+        }
+
+        .proposal-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .proposal-card p {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .proposal-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--text-gold);
+            padding: 12px 35px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .proposal-btn:hover {
+            background: var(--text-gold);
+            color: #000;
+            box-shadow: 0 0 25px rgba(244, 208, 104, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Floating Hearts Layer for Acceptance */
+        .proposal-heart {
+            position: fixed;
+            font-size: 24px;
+            color: var(--crimson-glow);
+            pointer-events: none;
+            z-index: 10000;
+            animation: riseUp 3s ease-out forwards;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: LOCK SCREEN -->
+    <div id="lockScreen">
+        <div class="lock-box">
+            <h2>Enter Private Access Key...</h2>
+            <input type="password" id="passInput" class="pass-input" placeholder="••••" maxlength="4" oninput="checkPassword(this)">
+            <div id="errorMsg" class="error-msg">Incorrect key. Try again...</div>
+        </div>
+    </div>
+
+    <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+
+    <!-- PAGE 2: TIMELINE CONTENT SCROLLER -->
+    <div class="scroll-container" id="mainExperience">
+        <!-- FIRST VIEW -->
+        <section>
+            <div class="intro-box">
+                <h1>Munazzah Alvi...</h1>
+                <p style="color: #888; font-size: 18px; line-height: 1.8;">Tumne kal raat jo baaten kaheen, unki goonj mere dil mein abhi tak hai. Kisi click ki zaroorat nahi... Bas aahista se neechay scroll karo.</p>
+                <div class="scroll-down-indicator">Scroll Down ↓</div>
+            </div>
+        </section>
+
+        <!-- POINT 1 -->
+        <section>
+            <div class="timeline-row">
+                <div class="card m-card">
+                    <p>"Thank you for coming into my life, choosing me, and staying by my side when I needed someone the most. ❤️"</p>
+                </div>
+                <div class="card w-card">
+                    <p>Zindagi toh chal rahi thi, par tumhare aane se isme sachayee aur sukoon dono aaye hain. Tumhe chunna meri zindagi ka sab se behtareen faisla tha, aur tumhare sath har mod par khra rehna koi ehsan nahi, mera haq hai.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- POINT 2 -->
+        <section>
+            <div class="timeline-row">
+                <div class="card m-card">
+                    <p>"Thank you for accepting me exactly as I am, with all my flaws and imperfections, without ever making me feel like I had to change to be loved. 🥹"</p>
+                </div>
+                <div class="card w-card">
+                    <p>Flaws? Mujhe toh tumhari un khamosh kamiyon se bhi utna hi pyaar hai jitna tumhari khoobiyon se. Tumhare sath rishta kisi perfection ka mohtaj nahi hai. Tum bass meri ho, mere samne jese hasti ho ya baten karti ho—mere liye bilkul perfect ho. bas isi tarah be-inteha aur toot kar chahna tum mujhe.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- POINT 3 -->
+        <section>
+            <div class="timeline-row">
+                <div class="card m-card">
+                    <p>"Thank you for always being honest with me, even when the truth was difficult to hear. Thank you for showing me what real love feels like."</p>
+                </div>
+                <div class="card w-card">
+                    <p>Kyunki tum mere liye koi temporary insan nahi ho. Mera tumhare sath rishta mukammal sacchai par khra hai. Real love kya hota hai—attachments se pare guzar kar ek doosre ka sukoon ban jana—yeh mujhe bhi tumne hi sikhaya hai.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- POINT 4 -->
+        <section>
+            <div class="timeline-row">
+                <div class="card m-card">
+                    <p>"Thank you for giving me the confidence to trust myself again, and thank you for being my safe place. 🫂🏡"</p>
+                </div>
+                <div class="card w-card">
+                    <p>Jab tak main hoon, mera yeh dil aur meri yeh baahein tumhara hamesha sab se mehfooz thikana rahengi. Duniya mein koi bhi mushkil aaye, jab tak main hoon tumhare sath, tumhe kisi cheez se ghabrane ya darrne ki zaroorat nahi hai. Tumhe khud par yakeen dilana aur tumhara sukoon banna hi meri zindagi ka sab se bada maqsad hai. ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CINEMATIC FINALE WITH COUPLED NAMES -->
+        <section style="min-height: 110vh;">
+            <div class="timeline-row climax-row" style="align-items: center;">
+                <div class="climax-box">
+                    <h2>I Love You More.</h2>
+                    <p style="font-size: 16px; line-height: 2; color: #d1c5c7;">
+                        Aakhri saans tak, zindagi ke har acche aur bure din mein, main hamesha tumhara sath nibhaunga. Mera pyaar lafzon ka mohtaj nahi hai Munazzah, yeh hamesha tumhare sath dhadkega. Thank you for being mine. ♾️✨
+                    </p>
+                    <div class="urdu-text">
+                        محمد وہاج ❤️ منازہ علوی
+                    </div>
+                    <button class="timeline-next-btn" onclick="goToProposalPage()">Open Final Secret Note →</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 3: SEPARATE NIKKAH PROPOSAL PAGE -->
+    <div id="proposalPage">
+        <div id="proposalBox" class="proposal-card">
+            <span style="font-size: 45px; margin-bottom: 15px; display: block;">💍</span>
+            <h3>The Next Step...</h3>
+            <p>Tumne mujhe apni safe place chuna hai, ab main chahta hoon ke hum hamesha ke liye ek doosre ka sukoon ban jayein. Will you do me the absolute honor of spending forever with me as my wife?</p>
+            <div class="btn-group">
+                <button class="proposal-btn" onclick="acceptProposal('Qubool Hai! ❤️')">Qubool Hai ❤️</button>
+                <button class="proposal-btn" onclick="acceptProposal('Yes, A Thousand Times! 🥹')">Yes, A Thousand Times! 🥹</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- PASSWORD SYSTEM GATE ---
+        function checkPassword(input) {
+            const errorMsg = document.getElementById('errorMsg');
+            if (input.value.length === 4) {
+                if (input.value === "0704") {
+                    errorMsg.style.opacity = "0";
+                    const lockScreen = document.getElementById('lockScreen');
+                    lockScreen.style.opacity = "0";
+                    setTimeout(() => {
+                        lockScreen.style.display = "none";
+                        document.body.style.overflow = "auto";
+                        document.body.style.overflowX = "hidden";
+                        document.getElementById('mainExperience').style.display = "flex";
+                        window.dispatchEvent(new Event('resize'));
+                    }, 1000);
+                } else {
+                    errorMsg.style.opacity = "1";
+                    input.value = ""; 
+                }
+            } else {
+                errorMsg.style.opacity = "0";
+            }
+        }
+
+        // --- SCROLL INTERSECTION LOGIC ---
+        const rows = document.querySelectorAll('.timeline-row');
+        const observerOptions = { root: null, threshold: 0.15 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        rows.forEach(row => observer.observe(row));
+
+        // --- SWITCH TO SEPARATE PROPOSAL PAGE ---
+        function goToProposalPage() {
+            const timelinePage = document.getElementById('mainExperience');
+            const proposalPage = document.getElementById('proposalPage');
+
+            timelinePage.style.opacity = "0";
+            setTimeout(() => {
+                timelinePage.style.display = "none";
+                document.body.style.overflow = "hidden"; 
+                window.scrollTo(0, 0);
+                proposalPage.style.display = "flex";
+            }, 800);
+        }
+
+        // --- PROPOSAL ACCEPTANCE HEART ENGINE & WHATSAPP REDIRECT ---
+        function acceptProposal(answer) {
+            const proposalBox = document.getElementById('proposalBox');
+            
+            // UI Change to final confirmation
+            proposalBox.innerHTML = `
+                <span style="font-size: 50px; animation: bounce 1s infinite; display: block;">❤️</span>
+                <h3 style="color: var(--text-gold); margin-top: 15px; font-family:'Playfair Display', serif; font-size: 28px;">In Sha Allah.</h3>
+                <p style="font-size: 16px; color:#fff; margin-top:10px;">Ab aakhri saans tak mera har ek lamha sirf tumhare naam, Munazzah Alvi. ♾️✨📜</p>
+            `;
+
+            // Launch Massive Heart Storm
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('proposal-heart');
+                    heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💍';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+                    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 60);
+            }
+
+            // --- WHATSAPP REDIRECTION ---
+            setTimeout(() => {
+                const phoneNumber = "923149537402"; 
+                const message = `Wahaj! Maine aapka surprise dekha... aur mera jawab hai: ${answer} ♾️✨❤️`;
+                const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+                
+                window.open(whatsappUrl, '_blank');
+            }, 2500); 
+        }
+
+        // --- SMOOTH CANVAS KINETIC GLOW ENGINE ---
+        const canvas = document.getElementById('ambientCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.radius = Math.random() * 50 + 30; 
+                this.alpha = Math.random() * 0.12 + 0.04;
+                this.dx = (Math.random() - 0.5) * 0.4;
+                this.dy = (Math.random() - 0.5) * 0.4;
+            }
+            update() {
+                this.x += this.dx;
+                this.y += this.dy;
+                if (this.x < 0 || this.x > canvas.width) this.dx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.dy *= -1;
+            }
+            draw() {
+                let gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+                gradient.addColorStop(0, `rgba(230, 0, 38, ${this.alpha})`);
+                gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particles = Array.from({ length: 20 }, () => new Particle());
+
+        function loop() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+</html>
